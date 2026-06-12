@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>K-Drama Pattern Master — 원어민 패턴 100</title>
+<style>
+  :root {
+    --bg: #f8f7f4;
+    --surface: #ffffff;
+    --surface2: #f2f1ee;
+    --border: #e4e2dc;
+    --border2: #d0cec8;
+    --text: #1a1917;
+    --text2: #6b6860;
+    --text3: #9c9a95;
+    --accent: #534AB7;
+    --accent-light: #EEEDFE;
+    --accent2: #1D9E75;
+    --accent2-light: #E1F5EE;
+    --coral: #D85A30;
+    --coral-light: #FAECE7;
+    --red: #E24B4A;
+    --red-light: #FCEBEB;
+    --amber: #BA7517;
+    --amber-light: #FAEEDA;
+    --radius: 12px;
+    --radius-sm: 8px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141412;
+      --surface: #1e1d1b;
+      --surface2: #272623;
+      --border: #333230;
+      --border2: #444240;
+      --text: #f0eee8;
+      --text2: #a09e98;
+      --text3: #6a6864;
+      --accent: #AFA9EC;
+      --accent-light: #26215C;
+      --accent2: #5DCAA5;
+      --accent2-light: #04342C;
+      --coral: #F0997B;
+      --coral-light: #4A1B0C;
+      --red: #F09595;
+      --red-light: #501313;
+      --amber: #EF9F27;
+      --amber-light: #412402;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: 16px; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+
+  /* ── Layout ── */
+  .layout { display: flex; height: 100vh; overflow: hidden; }
+
+  /* ── Sidebar ── */
+  .sidebar {
+    width: 260px;
+    flex-shrink: 0;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .sidebar-header {
+    padding: 20px 18px 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .app-title { font-size: 17px; font-weight: 700; letter-spacing: -0.3px; color: var(--text); }
+  .app-sub { font-size: 12px; color: var(--text3); margin-top: 2px; }
+  .progress-wrap { margin-top: 14px; }
+  .progress-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+  .progress-pct { font-size: 13px; font-weight: 600; color: var(--accent); }
+  .progress-count { font-size: 12px; color: var(--text3); }
+  .pbar { height: 5px; background: var(--surface2); border-radius: 99px; overflow: hidden; }
+  .pbar-fill { height: 100%; background: var(--accent); border-radius: 99px; transition: width 0.4s ease; }
+  .stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+  .stat-card {
+    background: var(--surface2);
+    border-radius: var(--radius-sm);
+    padding: 10px 10px;
+    text-align: center;
+  }
+  .stat-num { font-size: 18px; font-weight: 700; color: var(--text); }
+  .stat-lbl { font-size: 11px; color: var(--text3); margin-top: 1px; }
+  .session-row { margin-top: 10px; display: flex; justify-content: space-between; align-items: center; }
+  .session-lbl { font-size: 12px; color: var(--text3); }
+  .session-val { font-size: 12px; font-weight: 600; color: var(--accent); }
+
+  .nav-section { padding: 12px 10px; border-bottom: 1px solid var(--border); }
+  .nav-btn {
+    display: flex; align-items: center; gap: 8px;
+    width: 100%; padding: 8px 10px;
+    border: none; background: none; cursor: pointer;
+    border-radius: var(--radius-sm);
+    font-size: 13px; color: var(--text2);
+    text-align: left; transition: all 0.15s;
+  }
+  .nav-btn:hover { background: var(--surface2); color: var(--text); }
+  .nav-btn.active { background: var(--accent-light); color: var(--accent); font-weight: 600; }
+  .nav-btn .kbd {
+    margin-left: auto; font-size: 10px; background: var(--surface2);
+    border: 1px solid var(--border); padding: 1px 5px; border-radius: 4px; color: var(--text3);
+  }
+  .nav-btn.active .kbd { background: var(--accent-light); border-color: var(--accent); color: var(--accent); }
+
+  .sidebar-footer {
+    margin-top: auto; padding: 12px 16px;
+    border-top: 1px solid var(--border);
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .reset-btn {
+    display: flex; align-items: center; gap: 6px;
+    padding: 8px 12px; border: 1px solid var(--border);
+    background: none; border-radius: var(--radius-sm);
+    font-size: 12px; color: var(--text3); cursor: pointer;
+    transition: all 0.15s;
+  }
+  .reset-btn:hover { border-color: var(--red); color: var(--red); background: var(--red-light); }
+  .timer-row { font-size: 12px; color: var(--text3); display: flex; justify-content: space-between; }
+  .timer-val { font-weight: 600; color: var(--text2); }
+
+  /* ── Main ── */
+  .main { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+
+  .toolbar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 20px;
+    display: flex; align-items: center; gap: 4px;
+    height: 48px; flex-shrink: 0;
+  }
+  .tool-btn {
+    display: flex; align-items: center; gap: 5px;
+    padding: 5px 10px; border: none; background: none;
+    border-radius: var(--radius-sm); cursor: pointer;
+    font-size: 13px; color: var(--text2); transition: all 0.15s;
+  }
+  .tool-btn:hover { background: var(--surface2); color: var(--text); }
+  .tool-btn.active { background: var(--accent-light); color: var(--accent); font-weight: 600; }
+  .tool-btn.on { background: var(--accent2-light); color: var(--accent2); }
+  .tool-sep { width: 1px; height: 20px; background: var(--border); margin: 0 4px; }
+  .speed-wrap { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+  .speed-lbl { font-size: 12px; color: var(--text3); }
+  .speed-btn {
+    padding: 4px 8px; border: 1px solid var(--border);
+    background: var(--surface2); border-radius: 6px;
+    font-size: 12px; color: var(--text2); cursor: pointer; transition: all 0.15s;
+  }
+  .speed-btn.active { background: var(--accent-light); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+
+  .content { flex: 1; overflow-y: auto; padding: 24px 28px; }
+  .content::-webkit-scrollbar { width: 5px; }
+  .content::-webkit-scrollbar-track { background: transparent; }
+  .content::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
+
+  /* ── Cards ── */
+  .unit-label {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.8px;
+    text-transform: uppercase; color: var(--text3);
+    margin: 28px 0 10px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .unit-label::after {
+    content: ''; flex: 1; height: 1px; background: var(--border);
+  }
+  .unit-label:first-child { margin-top: 0; }
+
+  .chunk {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    transition: all 0.15s;
+    position: relative;
+  }
+  .chunk:hover { border-color: var(--border2); box-shadow: var(--shadow); }
+  .chunk.active-chunk { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-light); }
+  .chunk.done-chunk { opacity: 0.5; }
+  .chunk.playing { border-color: var(--accent2); box-shadow: 0 0 0 2px var(--accent2-light); }
+
+  .chunk-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .speaker-badge {
+    font-size: 11px; font-weight: 700; padding: 2px 8px;
+    border-radius: 99px;
+  }
+  .speaker-A { background: var(--accent-light); color: var(--accent); }
+  .speaker-B { background: var(--accent2-light); color: var(--accent2); }
+  .pattern-badge {
+    font-size: 11px; padding: 2px 8px;
+    border: 1px solid var(--border); border-radius: 99px;
+    color: var(--text3); background: var(--surface2);
+  }
+  .play-icon {
+    margin-left: auto;
+    width: 26px; height: 26px;
+    background: var(--surface2); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; color: var(--text3);
+    transition: all 0.15s;
+  }
+  .chunk:hover .play-icon { background: var(--accent-light); color: var(--accent); }
+  .chunk.playing .play-icon { background: var(--accent2-light); color: var(--accent2); }
+
+  .chunk-en {
+    font-size: 16px; font-weight: 500; color: var(--text);
+    line-height: 1.55; margin-bottom: 5px;
+  }
+  .chunk-en .hl { color: var(--accent); }
+  .chunk-ko {
+    font-size: 13px; color: var(--text2);
+    line-height: 1.6;
+  }
+  .chunk-foot {
+    display: flex; align-items: center; gap: 8px;
+    margin-top: 10px; padding-top: 10px;
+    border-top: 1px solid var(--border);
+  }
+  .done-toggle {
+    font-size: 11px; padding: 3px 10px;
+    border: 1px solid var(--border); border-radius: 99px;
+    background: none; cursor: pointer; color: var(--text3);
+    transition: all 0.15s;
+  }
+  .done-toggle:hover { border-color: var(--accent2); color: var(--accent2); }
+  .done-toggle.done { background: var(--accent2-light); border-color: var(--accent2); color: var(--accent2); font-weight: 600; }
+  .chunk-num { margin-left: auto; font-size: 11px; color: var(--text3); }
+
+  /* ── Hidden modes ── */
+  .hide-en .chunk-en { filter: blur(5px); user-select: none; }
+  .hide-en .chunk:hover .chunk-en,
+  .hide-en .chunk.active-chunk .chunk-en { filter: none; }
+  .hide-ko .chunk-ko { filter: blur(5px); user-select: none; }
+  .hide-ko .chunk:hover .chunk-ko,
+  .hide-ko .chunk.active-chunk .chunk-ko { filter: none; }
+
+  /* ── Blank quiz mode ── */
+  .blank-word {
+    display: inline-block;
+    background: var(--accent-light);
+    color: transparent;
+    border-bottom: 2px solid var(--accent);
+    min-width: 60px; text-align: center;
+    border-radius: 4px;
+    user-select: none;
+  }
+  .blank-word.revealed { color: var(--accent); }
+
+  /* ── Quiz panel ── */
+  .quiz-panel { max-width: 640px; margin: 0 auto; }
+  .quiz-score-bar {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 10px; margin-bottom: 20px;
+  }
+  .qs-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px; text-align: center;
+  }
+  .qs-num { font-size: 24px; font-weight: 700; color: var(--text); }
+  .qs-lbl { font-size: 12px; color: var(--text3); margin-top: 2px; }
+  .quiz-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+  }
+  .quiz-tag { font-size: 11px; color: var(--text3); margin-bottom: 8px; }
+  .quiz-en {
+    font-size: 20px; font-weight: 600; color: var(--text);
+    line-height: 1.5; margin-bottom: 6px;
+  }
+  .quiz-ko { font-size: 14px; color: var(--text2); margin-bottom: 20px; }
+  .quiz-blank-slot {
+    display: inline-block; min-width: 80px;
+    border-bottom: 2px solid var(--accent);
+    color: var(--accent); text-align: center; font-weight: 700;
+  }
+  .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px; }
+  .choice {
+    padding: 11px 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    cursor: pointer; font-size: 14px; color: var(--text);
+    text-align: left; transition: all 0.15s;
+  }
+  .choice:hover { border-color: var(--accent); background: var(--accent-light); }
+  .choice.correct { background: var(--accent2-light); border-color: var(--accent2); color: var(--accent2); font-weight: 600; }
+  .choice.wrong { background: var(--red-light); border-color: var(--red); color: var(--red); }
+  .quiz-result {
+    padding: 11px 14px; border-radius: var(--radius-sm);
+    font-size: 14px; display: none; margin-bottom: 14px;
+  }
+  .quiz-result.show { display: block; }
+  .quiz-result.ok { background: var(--accent2-light); color: var(--accent2); }
+  .quiz-result.no { background: var(--red-light); color: var(--red); }
+  .quiz-nav { display: flex; justify-content: space-between; align-items: center; }
+  .qnav-btn {
+    padding: 9px 20px; border: 1px solid var(--border);
+    border-radius: var(--radius-sm); background: var(--surface);
+    cursor: pointer; font-size: 14px; color: var(--text);
+    transition: all 0.15s;
+  }
+  .qnav-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+  .qnav-btn:disabled { opacity: 0.3; cursor: default; }
+  .q-of { font-size: 13px; color: var(--text3); }
+
+  /* ── Reference panel ── */
+  .ref-panel { }
+  .ref-search {
+    width: 100%; padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    font-size: 14px; color: var(--text);
+    margin-bottom: 16px; outline: none;
+  }
+  .ref-search:focus { border-color: var(--accent); }
+  .ref-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px; }
+  .ref-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 11px 13px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .ref-item:hover { border-color: var(--accent); background: var(--accent-light); }
+  .ref-num { font-size: 11px; color: var(--text3); margin-bottom: 2px; }
+  .ref-pat { font-size: 14px; font-weight: 600; color: var(--text); }
+  .ref-ko { font-size: 12px; color: var(--text2); margin-top: 2px; }
+
+  /* ── Shadowing panel ── */
+  .shadow-panel { max-width: 560px; margin: 0 auto; text-align: center; }
+  .shadow-big {
+    font-size: 26px; font-weight: 700; color: var(--text);
+    line-height: 1.5; margin: 24px 0 12px;
+  }
+  .shadow-ko { font-size: 16px; color: var(--text2); margin-bottom: 24px; }
+  .shadow-btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .shadow-btn {
+    display: flex; align-items: center; gap: 6px;
+    padding: 11px 20px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface); cursor: pointer;
+    font-size: 14px; color: var(--text);
+    transition: all 0.15s;
+  }
+  .shadow-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-light); }
+  .shadow-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .shadow-btn.primary:hover { opacity: 0.88; }
+  .shadow-nav { display: flex; justify-content: space-between; margin-top: 28px; }
+  .shadow-counter { font-size: 13px; color: var(--text3); display: flex; align-items: center; gap: 6px; }
+  .shadow-counter span { font-weight: 600; color: var(--text); }
+
+  /* ── Toast ── */
+  .toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
+    background: var(--text); color: var(--bg);
+    padding: 10px 20px; border-radius: 99px;
+    font-size: 13px; opacity: 0; pointer-events: none;
+    transition: all 0.25s; z-index: 999;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* ── Keyboard shortcut panel ── */
+  .kbd-panel {
+    position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.45);
+    display: none; align-items: center; justify-content: center;
+    z-index: 100;
+  }
+  .kbd-panel.show { display: flex; }
+  .kbd-box {
+    background: var(--surface); border-radius: var(--radius);
+    padding: 24px 28px; max-width: 400px; width: 90%;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+  }
+  .kbd-title { font-size: 16px; font-weight: 700; margin-bottom: 16px; display: flex; justify-content: space-between; }
+  .kbd-close { cursor: pointer; color: var(--text3); font-size: 18px; }
+  .kbd-row { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+  .kbd-row:last-child { border-bottom: none; }
+  .kbd-key {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 24px; height: 22px; padding: 0 6px;
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 4px; font-size: 11px; font-weight: 600; color: var(--text2);
+  }
+
+  /* ── Playing animation ── */
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.5} }
+  .pulsing { animation: pulse 1s infinite; }
+
+  /* ── Mobile ── */
+  @media (max-width: 700px) {
+    .sidebar { display: none; }
+    .toolbar { padding: 0 12px; overflow-x: auto; }
+    .content { padding: 16px; }
+    .choices { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="layout">
+
+  <!-- ── Sidebar ── -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="app-title">Pattern Master</div>
+      <div class="app-sub">원어민 패턴 100 · 한국 드라마 대화로 배우기</div>
+      <div class="progress-wrap">
+        <div class="progress-row">
+          <span class="progress-pct" id="pct">0%</span>
+          <span class="progress-count" id="pcount">0 / 100 완료</span>
+        </div>
+        <div class="pbar"><div class="pbar-fill" id="pbar" style="width:0%"></div></div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-card"><div class="stat-num" id="s-done">0</div><div class="stat-lbl">완료</div></div>
+        <div class="stat-card"><div class="stat-num">100</div><div class="stat-lbl">전체</div></div>
+      </div>
+      <div class="session-row">
+        <span class="session-lbl">오늘 학습</span>
+        <span class="session-val" id="s-today">0</span>
+      </div>
+    </div>
+
+    <nav class="nav-section">
+      <button class="nav-btn active" onclick="switchMode('learn')" id="nav-learn">📖 학습<span class="kbd">L</span></button>
+      <button class="nav-btn" onclick="switchMode('quiz')" id="nav-quiz">🧠 인출 퀴즈<span class="kbd">Q</span></button>
+      <button class="nav-btn" onclick="switchMode('shadow')" id="nav-shadow">🎤 섀도잉<span class="kbd">S</span></button>
+      <button class="nav-btn" onclick="switchMode('ref')" id="nav-ref">📋 패턴표<span class="kbd">R</span></button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="timer-row">
+        <span class="session-lbl">학습 시간</span>
+        <span class="timer-val" id="timer">00:00</span>
+      </div>
+      <button class="reset-btn" onclick="confirmReset()">↺ 전체 진도 리셋</button>
+    </div>
+  </aside>
+
+  <!-- ── Main ── -->
+  <div class="main">
+    <div class="toolbar">
+      <button class="tool-btn" onclick="switchMode('learn')" id="tb-learn">📖 학습</button>
+      <button class="tool-btn" onclick="switchMode('quiz')" id="tb-quiz">🧠 인출</button>
+      <button class="tool-btn" onclick="switchMode('shadow')" id="tb-shadow">🎤 섀도잉</button>
+      <button class="tool-btn" onclick="switchMode('ref')" id="tb-ref">📋 패턴표</button>
+      <div class="tool-sep"></div>
+      <button class="tool-btn" id="btn-hide-en" onclick="toggleHideEn()">영어 隠</button>
+      <button class="tool-btn" id="btn-hide-ko" onclick="toggleHideKo()">뜻 隠</button>
+      <button class="tool-btn" id="btn-blank" onclick="toggleBlank()">✏️ 빈칸</button>
+      <button class="tool-btn" id="btn-auto" onclick="toggleAuto()">▶ 자동</button>
+      <div class="tool-sep"></div>
+      <button class="tool-btn" onclick="showKbd()">⌨</button>
+      <div class="speed-wrap">
+        <span class="speed-lbl">속도</span>
+        <button class="speed-btn" onclick="setSpeed(0.75)">🐢</button>
+        <button class="speed-btn active" onclick="setSpeed(1.0)">🚶</button>
+        <button class="speed-btn" onclick="setSpeed(1.25)">🏃</button>
+        <span id="speed-lbl" style="font-size:12px;color:var(--text3);min-width:36px">1.0×</span>
+      </div>
+    </div>
+
+    <div class="content" id="content"></div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- Keyboard shortcut panel -->
+<div class="kbd-panel" id="kbd-panel">
+  <div class="kbd-box">
+    <div class="kbd-title">⌨ 키보드 단축키 <span class="kbd-close" onclick="hideKbd()">✕</span></div>
+    <div class="kbd-row"><span>현재 청크 재생</span><span class="kbd-key">Space</span></div>
+    <div class="kbd-row"><span>다음 청크</span><span class="kbd-key">→</span></div>
+    <div class="kbd-row"><span>이전 청크</span><span class="kbd-key">←</span></div>
+    <div class="kbd-row"><span>자동재생 시작/중지</span><span class="kbd-key">A</span></div>
+    <div class="kbd-row"><span>인출 퀴즈 모드</span><span class="kbd-key">Q</span></div>
+    <div class="kbd-row"><span>섀도잉 모드</span><span class="kbd-key">S</span></div>
+    <div class="kbd-row"><span>패턴표</span><span class="kbd-key">R</span></div>
+    <div class="kbd-row"><span>영어 숨기기 토글</span><span class="kbd-key">E</span></div>
+    <div class="kbd-row"><span>뜻 숨기기 토글</span><span class="kbd-key">K</span></div>
+    <div class="kbd-row"><span>빈칸 모드 토글</span><span class="kbd-key">F</span></div>
+    <div class="kbd-row"><span>완료 체크</span><span class="kbd-key">C</span></div>
+    <div class="kbd-row"><span>팝업 닫기</span><span class="kbd-key">Esc</span></div>
+  </div>
+</div>
+
+<script>
+/* ─────────── DATA ─────────── */
+const CHUNKS = [
+  {unit:"🎬 에피소드 1 | 첫 만남 — 준혁의 차에 하은이 커피를 쏟다",items:[
+    {id:1,sp:"A",pat:"001 I'm a little…",en:"I'm a little <hl>shocked right now</hl>. Do you know how much this suit costs?",ko:"나 지금 조금 충격받았어. 이 수트 얼마짜린지 알아요?",plain:"I'm a little shocked right now. Do you know how much this suit costs?"},
+    {id:2,sp:"B",pat:"002 I'm ready to…",en:"I'm ready to <hl>pay for the dry cleaning</hl>! I'm so sorry!",ko:"드라이클리닝 비용 낼 준비 됐어요! 정말 죄송해요!",plain:"I'm ready to pay for the dry cleaning. I'm so sorry!"},
+    {id:3,sp:"A",pat:"003 I'm interested in…",en:"I'm not interested in <hl>your money</hl>. I want an apology.",ko:"당신 돈에 관심 없어요. 사과를 받고 싶은 거요.",plain:"I'm not interested in your money. I want an apology."},
+    {id:4,sp:"B",pat:"004 I'm sure…",en:"I'm sure <hl>you'll survive without that apology</hl>. You look fine to me.",ko:"사과 없어도 살 수 있을 것 같은데요. 멀쩡해 보이거든요.",plain:"I'm sure you'll survive without that apology. You look fine to me."},
+    {id:5,sp:"A",pat:"005 I'm worried about…",en:"I'm worried about <hl>your attitude</hl>, not my suit.",ko:"수트보다 당신 태도가 걱정되는군요.",plain:"I'm worried about your attitude, not my suit."},
+    {id:6,sp:"B",pat:"006 I'm afraid of…",en:"I'm not afraid of <hl>rude rich guys like you</hl>.",ko:"당신 같은 무례한 재벌 남자 안 무서워요.",plain:"I'm not afraid of rude rich guys like you."},
+    {id:7,sp:"A",pat:"007 I'm about to…",en:"I'm about to <hl>call your manager</hl>. Where do you work?",ko:"지금 당신 상사한테 전화하려던 참이에요. 어디서 일해요?",plain:"I'm about to call your manager. Where do you work?"},
+    {id:8,sp:"B",pat:"008 I'm -ing…",en:"I'm <hl>looking for a new job</hl> anyway. Go ahead and call!",ko:"어차피 새 직장 찾고 있어요. 어디 한번 전화해 보세요!",plain:"I'm looking for a new job anyway. Go ahead and call!"},
+    {id:9,sp:"A",pat:"009 I'm trying to…",en:"I'm trying to <hl>understand you</hl>, but you're making it very difficult.",ko:"당신을 이해하려고 하고 있는데, 너무 어렵게 만드네요.",plain:"I'm trying to understand you, but you're making it very difficult."},
+    {id:10,sp:"B",pat:"010 I'm looking for…",en:"I'm looking for <hl>my bus card</hl>. Can we talk later? I'll miss my bus.",ko:"버스 카드 찾고 있는 중이에요. 나중에 얘기해요? 버스 놓치겠어.",plain:"I'm looking for my bus card. Can we talk later? I'll miss my bus."},
+    {id:11,sp:"A",pat:"011 I'm looking forward to…",en:"I'm looking forward to <hl>never seeing you again</hl>.",ko:"다시는 안 보기를 기대하겠어요.",plain:"I'm looking forward to never seeing you again."},
+    {id:12,sp:"B",pat:"012 I'm going to…",en:"I'm going to <hl>pretend this never happened</hl>. Goodbye!",ko:"이런 일 없었던 걸로 할게요. 안녕히 계세요!",plain:"I'm going to pretend this never happened. Goodbye!"},
+  ]},
+  {unit:"🎬 에피소드 2 | 운명의 장난 — 준혁의 회사에 입사한 하은",items:[
+    {id:13,sp:"A",pat:"013 I'm planning to…",en:"I'm planning to <hl>fire whoever hired her</hl>.",ko:"저 사람 채용한 사람 해고할 계획이에요.",plain:"I'm planning to fire whoever hired her."},
+    {id:14,sp:"B",pat:"014 Are you going to…?",en:"Are you going to <hl>fire me on my first day</hl>? That's illegal!",ko:"첫날부터 해고할 거예요? 그거 불법이에요!",plain:"Are you going to fire me on my first day? That's illegal!"},
+    {id:15,sp:"A",pat:"015 Are you trying to…?",en:"Are you trying to <hl>teach me the law</hl>?",ko:"나한테 법을 가르치려는 거예요?",plain:"Are you trying to teach me the law?"},
+    {id:16,sp:"B",pat:"016 Are you ready to…?",en:"Are you ready to <hl>hear my qualifications</hl>? I graduated top of my class.",ko:"제 자격 들을 준비됐어요? 제 반에서 수석이었거든요.",plain:"Are you ready to hear my qualifications? I graduated top of my class."},
+    {id:17,sp:"A",pat:"017 Are you interested in…?",en:"Are you interested in <hl>working overtime every day</hl>?",ko:"매일 야근하는 데 관심 있어요?",plain:"Are you interested in working overtime every day?"},
+    {id:18,sp:"B",pat:"018 Are you sure…?",en:"Are you sure <hl>that's legal too</hl>?",ko:"그것도 합법인 게 확실해요?",plain:"Are you sure that's legal too?"},
+    {id:19,sp:"A",pat:"019 It's just…",en:"It's just <hl>a three-month probation period</hl>. Survive that, and we'll talk.",ko:"그냥 3개월 수습 기간이에요. 살아남으면 그때 얘기해요.",plain:"It's just a three-month probation period. Survive that, and we'll talk."},
+    {id:20,sp:"B",pat:"020 It's time to…",en:"It's time to <hl>show you what I can do</hl>, sir.",ko:"제가 뭘 할 수 있는지 보여드릴 시간이네요, 사장님.",plain:"It's time to show you what I can do, sir."},
+    {id:21,sp:"A",pat:"021 It's hard to…",en:"It's hard to <hl>admit it</hl>, but she's actually good at her job.",ko:"인정하기 어렵지만, 저 사람 일을 꽤 잘하네.",plain:"It's hard to admit it, but she's actually good at her job."},
+    {id:22,sp:"B",pat:"022 It's worth…",en:"It's worth <hl>working here just to prove him wrong</hl>.",ko:"그 사람 틀렸다는 걸 증명하기 위해서라도 여기서 일할 가치가 있어.",plain:"It's worth working here just to prove him wrong."},
+    {id:23,sp:"A",pat:"023 It's no use…",en:"It's no use <hl>pretending I don't notice her</hl>.",ko:"저 사람을 신경 안 쓰는 척해도 소용없어.",plain:"It's no use pretending I don't notice her."},
+    {id:24,sp:"B",pat:"024 It's no wonder…",en:"It's no wonder <hl>everyone's scared of him</hl>. He never smiles.",ko:"다들 그 사람을 무서워하는 건 당연해. 한 번도 안 웃으니까.",plain:"It's no wonder everyone's scared of him. He never smiles."},
+  ]},
+  {unit:"🎬 에피소드 3 | 설레는 순간들 — 야근 후 엘리베이터",items:[
+    {id:25,sp:"A",pat:"025 There's…",en:"There's <hl>something different about you today</hl>.",ko:"오늘 당신 뭔가 달라 보여요.",plain:"There's something different about you today."},
+    {id:26,sp:"B",pat:"026 There's nothing…",en:"There's nothing <hl>different. I just washed my hair</hl>.",ko:"다른 거 없어요. 그냥 머리 감았을 뿐이에요.",plain:"There's nothing different. I just washed my hair."},
+    {id:27,sp:"A",pat:"027 There's no need to…",en:"There's no need to <hl>take the bus tonight</hl>. I'll drive you home.",ko:"오늘 밤 버스 탈 필요 없어요. 내가 집에 데려다 줄게요.",plain:"There's no need to take the bus tonight. I'll drive you home."},
+    {id:28,sp:"B",pat:"028 That's what…",en:"That's what <hl>a boss who feels guilty says</hl>.",ko:"그게 바로 죄책감 느끼는 상사가 하는 말이죠.",plain:"That's what a boss who feels guilty says."},
+    {id:29,sp:"A",pat:"029 That's why…",en:"That's why <hl>I'm offering</hl>. Just get in the car.",ko:"그래서 제안하는 거예요. 그냥 차 타요.",plain:"That's why I'm offering. Just get in the car."},
+    {id:30,sp:"B",pat:"030 That's because…",en:"That's because <hl>my house is in the opposite direction</hl>, you know.",ko:"그건 내 집이 반대 방향이기 때문이에요, 알죠.",plain:"That's because my house is in the opposite direction, you know."},
+  ]},
+  {unit:"🎬 에피소드 4 | 오해와 질투 — 준혁의 전 여자친구 등장",items:[
+    {id:31,sp:"B",pat:"031 I want to…",en:"I want to <hl>disappear right now</hl>.",ko:"지금 당장 사라지고 싶어.",plain:"I want to disappear right now."},
+    {id:32,sp:"A",pat:"032 I don't want to…",en:"I don't want to <hl>explain myself to her</hl>.",ko:"그 사람한테 설명하고 싶지 않아.",plain:"I don't want to explain myself to her."},
+    {id:33,sp:"B",pat:"033 I just wanted to…",en:"I just wanted to <hl>do my job and go home</hl>. Why is this happening?",ko:"그냥 일 하고 집에 가고 싶었을 뿐인데. 왜 이러는 거야?",plain:"I just wanted to do my job and go home. Why is this happening?"},
+    {id:34,sp:"A",pat:"034 Do you want to…?",en:"Do you want to <hl>get out of here</hl>? I know a quiet place.",ko:"여기서 나가고 싶어요? 조용한 곳 알아요.",plain:"Do you want to get out of here? I know a quiet place."},
+    {id:35,sp:"B",pat:"035 Do you want me to…?",en:"Do you want me to <hl>pretend I don't know you in public</hl>?",ko:"공개적으로 당신 모르는 척 해줄까요?",plain:"Do you want me to pretend I don't know you in public?"},
+    {id:36,sp:"A",pat:"036 I like your…",en:"I like your <hl>honesty</hl>. Most people just tell me what I want to hear.",ko:"당신 솔직함이 마음에 들어요. 대부분은 듣고 싶은 말만 해주거든요.",plain:"I like your honesty. Most people just tell me what I want to hear."},
+    {id:37,sp:"B",pat:"037 I like to…",en:"I like to <hl>say what I think</hl>. It's a bad habit, I know.",ko:"나 생각하는 걸 말하는 걸 좋아해요. 나쁜 습관인 거 알아요.",plain:"I like to say what I think. It's a bad habit, I know."},
+    {id:38,sp:"A",pat:"038 I don't like to…",en:"I don't like to <hl>show my feelings</hl>. That's my bad habit.",ko:"감정을 드러내는 걸 좋아하지 않아요. 그게 내 나쁜 습관이에요.",plain:"I don't like to show my feelings. That's my bad habit."},
+    {id:39,sp:"B",pat:"039 I'd like to…",en:"I'd like to <hl>understand you better</hl>, sir. Off the record.",ko:"사장님을 더 이해하고 싶어요. 비공개로요.",plain:"I'd like to understand you better, sir. Off the record."},
+    {id:40,sp:"A",pat:"040 Would you like to…?",en:"Would you like to <hl>have dinner with me tonight</hl>?",ko:"오늘 밤 저와 저녁 드시겠어요?",plain:"Would you like to have dinner with me tonight?"},
+  ]},
+  {unit:"🎬 에피소드 5 | 첫 번째 데이트 — 한강 야경",items:[
+    {id:41,sp:"B",pat:"041 I think…",en:"I think <hl>this is the most beautiful view I've ever seen</hl>.",ko:"이게 내가 본 것 중에 제일 아름다운 풍경인 것 같아요.",plain:"I think this is the most beautiful view I've ever seen."},
+    {id:42,sp:"A",pat:"042 I don't think…",en:"I don't think <hl>I've ever brought anyone here before</hl>.",ko:"전에 누군가를 여기 데려온 적이 없는 것 같아요.",plain:"I don't think I've ever brought anyone here before."},
+    {id:43,sp:"B",pat:"043 I think you should…",en:"I think you should <hl>smile more often</hl>. You have a nice one.",ko:"더 자주 웃어야 할 것 같아요. 웃는 게 좋아요.",plain:"I think you should smile more often. You have a nice one."},
+    {id:44,sp:"A",pat:"044 I'm thinking about…",en:"I'm thinking about <hl>what you just said</hl>.",ko:"방금 한 말 생각하고 있어요.",plain:"I'm thinking about what you just said."},
+    {id:45,sp:"B",pat:"045 Do you think…?",en:"Do you think <hl>we could be friends</hl>? Real ones, not boss and employee.",ko:"우리 친구가 될 수 있을 것 같아요? 진짜 친구. 상사와 직원 말고.",plain:"Do you think we could be friends? Real ones, not boss and employee."},
+    {id:46,sp:"A",pat:"046 I know how to…",en:"I know how to <hl>run a company</hl>, but I don't know how to be someone's friend.",ko:"회사 운영하는 건 알아요, 근데 누군가의 친구가 되는 법은 몰라요.",plain:"I know how to run a company, but I don't know how to be someone's friend."},
+    {id:47,sp:"B",pat:"047 I don't know why…",en:"I don't know why <hl>I feel so comfortable around you</hl>.",ko:"왜 당신 옆에 있으면 이렇게 편한지 모르겠어요.",plain:"I don't know why I feel so comfortable around you."},
+    {id:48,sp:"A",pat:"048 Do you know why…?",en:"Do you know why <hl>I keep looking at you during meetings</hl>?",ko:"회의 중에 왜 계속 당신을 보게 되는지 알아요?",plain:"Do you know why I keep looking at you during meetings?"},
+    {id:49,sp:"B",pat:"049 Do you know how to…?",en:"Do you know how to <hl>stop saying things like that</hl>? My heart can't take it.",ko:"그런 말 그만하는 법 알아요? 심장이 못 버텨요.",plain:"Do you know how to stop saying things like that? My heart can't take it."},
+    {id:50,sp:"A",pat:"050 Did you know…?",en:"Did you know <hl>you talk in your sleep</hl>? You said my name.",ko:"자면서 잠꼬대 하는 거 알아요? 내 이름 말했어요.",plain:"Did you know you talk in your sleep? You said my name."},
+  ]},
+  {unit:"🎬 에피소드 6 | 갈등 고조 — 집안의 반대",items:[
+    {id:51,sp:"A",pat:"051 I mean…",en:"I mean, <hl>she's not from our world</hl>. Mother, please understand.",ko:"내 말은, 그 사람은 우리 세계 사람이 아니에요. 어머니, 이해해 주세요.",plain:"I mean, she's not from our world. Mother, please understand."},
+    {id:52,sp:"B",pat:"052 What do you mean…?",en:"What do you mean <hl>she's not from your world</hl>? We live on the same planet!",ko:"'우리 세계 사람이 아니다'라는 게 무슨 뜻이에요? 같은 행성에 살고 있잖아요!",plain:"What do you mean she's not from your world? We live on the same planet!"},
+    {id:53,sp:"A",pat:"053 I didn't mean to…",en:"I didn't mean to <hl>hurt you</hl>. I was trying to protect you.",ko:"당신을 상처 주려던 의도는 아니었어요. 보호하려 했던 거예요.",plain:"I didn't mean to hurt you. I was trying to protect you."},
+    {id:54,sp:"B",pat:"054 Would you mind…?",en:"Would you mind <hl>telling me the truth for once</hl>?",ko:"한 번쯤은 솔직하게 말해 줄 수 있어요?",plain:"Would you mind telling me the truth for once?"},
+    {id:55,sp:"A",pat:"055 Do you mind if I…?",en:"Do you mind if I <hl>explain everything from the beginning</hl>?",ko:"처음부터 모든 걸 설명해도 될까요?",plain:"Do you mind if I explain everything from the beginning?"},
+    {id:56,sp:"B",pat:"056 I don't feel like…",en:"I don't feel like <hl>listening right now</hl>. Please leave.",ko:"지금 들을 기분이 아니에요. 나가 주세요.",plain:"I don't feel like listening right now. Please leave."},
+    {id:57,sp:"A",pat:"057 Feel free to…",en:"Feel free to <hl>be angry</hl>. You have every right.",ko:"화내도 돼요. 당신한테 그럴 권리 충분히 있어요.",plain:"Feel free to be angry. You have every right."},
+    {id:58,sp:"B",pat:"058 You look…",en:"You look <hl>terrible</hl>. Did you sleep at all?",ko:"엄청 안 좋아 보여요. 잠은 잔 거예요?",plain:"You look terrible. Did you sleep at all?"},
+    {id:59,sp:"A",pat:"059 You look like…",en:"You look like <hl>you've been crying all night</hl>.",ko:"밤새 울었던 것처럼 보여요.",plain:"You look like you've been crying all night."},
+    {id:60,sp:"B",pat:"060 It looks like…",en:"It looks like <hl>we both had a rough night</hl>.",ko:"우리 둘 다 힘든 밤을 보낸 것 같네요.",plain:"It looks like we both had a rough night."},
+  ]},
+  {unit:"🎬 에피소드 7 | 위기 — 하은이 사표를 낸다",items:[
+    {id:61,sp:"B",pat:"061 Who is your…?",en:"Who is your <hl>real self</hl>? The cold boss, or the man I met at the river?",ko:"당신의 진짜 모습은 누구예요? 차가운 사장님, 아니면 한강에서 만난 그 남자?",plain:"Who is your real self? The cold boss, or the man I met at the river?"},
+    {id:62,sp:"A",pat:"062 Who wants to…?",en:"Who wants to <hl>be vulnerable</hl>? Not me. Not ever.",ko:"상처받고 싶은 사람이 누가 있겠어요? 나는 아니에요. 절대로.",plain:"Who wants to be vulnerable? Not me. Not ever."},
+    {id:63,sp:"B",pat:"063 Who's going to…?",en:"Who's going to <hl>get hurt in the end</hl>? Both of us, I think.",ko:"결국 누가 상처받을까요? 우리 둘 다인 것 같아요.",plain:"Who's going to get hurt in the end? Both of us, I think."},
+    {id:64,sp:"A",pat:"064 Why are you so…?",en:"Why are you so <hl>determined to leave</hl>?",ko:"왜 이렇게 떠나려고 해요?",plain:"Why are you so determined to leave?"},
+    {id:65,sp:"B",pat:"065 Why do you…?",en:"Why do you <hl>keep pushing me away</hl> when you need me?",ko:"나를 필요로 하면서 왜 계속 밀어내요?",plain:"Why do you keep pushing me away when you need me?"},
+    {id:66,sp:"A",pat:"066 Why do you think…?",en:"Why do you think <hl>I can make you happy</hl>? My world is complicated.",ko:"왜 내가 당신을 행복하게 해줄 수 있다고 생각해요? 내 세계는 복잡해요.",plain:"Why do you think I can make you happy? My world is complicated."},
+    {id:67,sp:"B",pat:"067 Why don't you…?",en:"Why don't you <hl>let me decide that for myself</hl>?",ko:"그걸 내가 직접 결정하게 해주는 게 어때요?",plain:"Why don't you let me decide that for myself?"},
+    {id:68,sp:"A",pat:"068 Why didn't you…?",en:"Why didn't you <hl>tell me sooner that you were going to quit</hl>?",ko:"왜 더 일찍 그만둘 거라고 말하지 않았어요?",plain:"Why didn't you tell me sooner that you were going to quit?"},
+  ]},
+  {unit:"🎬 에피소드 8 | 고백 직전 — 빗속에서",items:[
+    {id:69,sp:"B",pat:"069 When do you…?",en:"When do you <hl>stop acting and just say how you feel</hl>?",ko:"언제쯤 연기 그만하고 솔직하게 말할 거예요?",plain:"When do you stop acting and just say how you feel?"},
+    {id:70,sp:"A",pat:"070 When did you…?",en:"When did you <hl>become so important to me</hl>? I don't understand it.",ko:"당신이 언제부터 이렇게 중요해진 거예요? 이해가 안 돼요.",plain:"When did you become so important to me? I don't understand it."},
+    {id:71,sp:"B",pat:"071 When was the last time…?",en:"When was the last time <hl>you cried</hl>?",ko:"마지막으로 운 게 언제예요?",plain:"When was the last time you cried?"},
+    {id:72,sp:"A",pat:"072 Where is…?",en:"Where is <hl>your umbrella</hl>? You're completely soaked.",ko:"우산 어디 있어요? 완전히 젖었잖아요.",plain:"Where is your umbrella? You're completely soaked."},
+    {id:73,sp:"B",pat:"073 Where do you…?",en:"Where do you <hl>think you're going with that look on your face</hl>?",ko:"그 표정으로 어디 가려는 거예요?",plain:"Where do you think you're going with that look on your face?"},
+    {id:74,sp:"A",pat:"074 Where did you…?",en:"Where did you <hl>learn to be this brave</hl>?",ko:"이렇게 용감해지는 법을 어디서 배웠어요?",plain:"Where did you learn to be this brave?"},
+    {id:75,sp:"B",pat:"075 Where can I…?",en:"Where can I <hl>find someone as infuriating and wonderful as you</hl>?",ko:"당신처럼 짜증스럽고도 멋진 사람을 어디서 또 만날 수 있겠어요?",plain:"Where can I find someone as infuriating and wonderful as you?"},
+  ]},
+  {unit:"🎬 에피소드 9 | 고백 — 드디어",items:[
+    {id:76,sp:"A",pat:"076 What about…?",en:"What about <hl>all the reasons this can't work</hl>? You said it yourself.",ko:"이게 안 되는 모든 이유들은요? 당신이 직접 말했잖아요.",plain:"What about all the reasons this can't work? You said it yourself."},
+    {id:77,sp:"B",pat:"077 What kind of…?",en:"What kind of <hl>woman do you think I am</hl>? I don't give up that easily.",ko:"나를 어떤 사람으로 생각하는 거예요? 그렇게 쉽게 포기 안 해요.",plain:"What kind of woman do you think I am? I don't give up that easily."},
+    {id:78,sp:"A",pat:"078 What makes you…?",en:"What makes you <hl>think I'm worth fighting for</hl>?",ko:"왜 나를 위해 싸울 가치가 있다고 생각해요?",plain:"What makes you think I'm worth fighting for?"},
+    {id:79,sp:"B",pat:"079 What if…?",en:"What if <hl>I love you</hl>? What then?",ko:"내가 당신을 사랑하면 어쩌죠? 그럼 어떻게 되는 거예요?",plain:"What if I love you? What then?"},
+    {id:80,sp:"A",pat:"080 What happened to…?",en:"What happened to <hl>the girl who said she was never afraid</hl>?",ko:"절대 무섭지 않다고 했던 그 사람은 어디 갔어요?",plain:"What happened to the girl who said she was never afraid?"},
+    {id:81,sp:"B",pat:"081 What are you going to…?",en:"What are you going to <hl>do about it</hl>?",ko:"그래서 어떻게 할 거예요?",plain:"What are you going to do about it?"},
+    {id:82,sp:"A",pat:"082 What should I…?",en:"What should I <hl>say to make you stay</hl>?",ko:"당신이 떠나지 않게 하려면 뭐라고 해야 해요?",plain:"What should I say to make you stay?"},
+    {id:83,sp:"B",pat:"083 What do you know about…?",en:"What do you know about <hl>loving someone</hl>?",ko:"누군가를 사랑하는 게 뭔지 알기는 해요?",plain:"What do you know about loving someone?"},
+  ]},
+  {unit:"🎬 에피소드 10 | 오해 해소 — 모든 진실이 밝혀지다",items:[
+    {id:84,sp:"A",pat:"084 How about…?",en:"How about <hl>a fresh start</hl>? No secrets, no walls.",ko:"새 출발은 어때요? 비밀도 없이, 벽도 없이.",plain:"How about a fresh start? No secrets, no walls."},
+    {id:85,sp:"B",pat:"085 How was…?",en:"How was <hl>your life before I showed up</hl>? Lonely?",ko:"내가 나타나기 전에 삶이 어땠어요? 외로웠어요?",plain:"How was your life before I showed up? Lonely?"},
+    {id:86,sp:"A",pat:"086 How do you know…?",en:"How do you know <hl>exactly what to say every time</hl>?",ko:"매번 딱 맞는 말을 어떻게 하는 거예요?",plain:"How do you know exactly what to say every time?"},
+    {id:87,sp:"B",pat:"087 How could you…?",en:"How could you <hl>not tell me about your heart condition</hl>?",ko:"심장 질환이 있다는 걸 왜 말하지 않았어요?",plain:"How could you not tell me about your heart condition?"},
+    {id:88,sp:"A",pat:"088 How often do you…?",en:"How often do you <hl>worry about me like this</hl>?",ko:"얼마나 자주 이렇게 나 걱정해요?",plain:"How often do you worry about me like this?"},
+    {id:89,sp:"B",pat:"089 How long does it take to…?",en:"How long does it take to <hl>fall in love with someone</hl>? Because I think it already happened.",ko:"누군가와 사랑에 빠지는 데 시간이 얼마나 걸리죠? 이미 된 것 같아서요.",plain:"How long does it take to fall in love with someone? Because I think it already happened."},
+    {id:90,sp:"A",pat:"090 How long will you…?",en:"How long will you <hl>keep pretending you don't feel the same</hl>?",ko:"얼마나 오랫동안 같은 감정 아닌 척할 거예요?",plain:"How long will you keep pretending you don't feel the same?"},
+  ]},
+  {unit:"🎬 에피소드 11–12 | 해피엔딩 — 함께",items:[
+    {id:91,sp:"B",pat:"091 You have to…",en:"You have to <hl>promise me you'll take care of yourself</hl>.",ko:"건강 챙기겠다고 약속해야 해요.",plain:"You have to promise me you'll take care of yourself."},
+    {id:92,sp:"A",pat:"092 You don't have to…",en:"You don't have to <hl>worry anymore</hl>. I'm not going anywhere.",ko:"더 이상 걱정 안 해도 돼요. 난 아무 데도 안 가요.",plain:"You don't have to worry anymore. I'm not going anywhere."},
+    {id:93,sp:"B",pat:"093 You should have…",en:"You should have <hl>said you loved me sooner</hl>. I wasted so many sleepless nights.",ko:"더 일찍 사랑한다고 말했어야 해요. 밤새 잠 못 잔 날이 얼마나 많은데.",plain:"You should have said you loved me sooner. I wasted so many sleepless nights."},
+    {id:94,sp:"A",pat:"094 You shouldn't…",en:"You shouldn't <hl>have doubted yourself for even a second</hl>.",ko:"단 1초도 자신을 의심하지 않았어야 해요.",plain:"You shouldn't have doubted yourself for even a second."},
+    {id:95,sp:"B",pat:"095 It must be…",en:"It must be <hl>fate</hl>. Coffee, elevator, and now this.",ko:"운명인 게 틀림없어요. 커피, 엘리베이터, 그리고 지금 이 순간.",plain:"It must be fate. Coffee, elevator, and now this."},
+    {id:96,sp:"A",pat:"096 Can I…?",en:"Can I <hl>hold your hand</hl>? Officially?",ko:"손 잡아도 될까요? 공식적으로요?",plain:"Can I hold your hand? Officially?"},
+    {id:97,sp:"B",pat:"097 Can you…?",en:"Can you <hl>say that one more time</hl>? I want to record it.",ko:"그거 한 번 더 말해줄 수 있어요? 녹음하고 싶어요.",plain:"Can you say that one more time? I want to record it."},
+    {id:98,sp:"A",pat:"098 Do you have…?",en:"Do you have <hl>any idea how long I've wanted to say this</hl>?",ko:"내가 얼마나 오랫동안 이 말 하고 싶었는지 알아요?",plain:"Do you have any idea how long I've wanted to say this?"},
+    {id:99,sp:"B",pat:"099 How much is…?",en:"How much is <hl>your love worth</hl>? Because mine is priceless.",ko:"당신의 사랑은 얼마짜리예요? 내 건 값을 매길 수 없거든요.",plain:"How much is your love worth? Because mine is priceless."},
+    {id:100,sp:"A",pat:"100 Please…",en:"Please <hl>stay by my side forever</hl>.",ko:"영원히 내 곁에 있어 줘요.",plain:"Please stay by my side forever."},
+  ]}
+];
+
+const QUIZ = [
+  {no:1,pat:"001 I'm a little…",blank:"I'm a little ___ right now.",ans:"shocked",choices:["shocked","so happy","very angry","lot confused"]},
+  {no:2,pat:"007 I'm about to…",blank:"I'm about to ___ you.",ans:"call",choices:["call","calling","called","calls"]},
+  {no:3,pat:"019 It's just…",blank:"It's just a ___ period.",ans:"probation",choices:["probation","job","long","hard"]},
+  {no:4,pat:"023 It's no use…",blank:"It's no use ___ I don't notice her.",ans:"pretending",choices:["pretending","saying","knowing","feeling"]},
+  {no:5,pat:"029 That's why…",blank:"That's ___ I'm offering.",ans:"why",choices:["why","what","how","because"]},
+  {no:6,pat:"030 That's because…",blank:"That's because my house is in the ___ direction.",ans:"opposite",choices:["opposite","same","right","wrong"]},
+  {no:7,pat:"036 I like your…",blank:"I like your ___.",ans:"honesty",choices:["honesty","money","suit","office"]},
+  {no:8,pat:"040 Would you like to…?",blank:"Would you like to have ___ with me?",ans:"dinner",choices:["dinner","coffee","fight","meeting"]},
+  {no:9,pat:"053 I didn't mean to…",blank:"I didn't mean to ___ you.",ans:"hurt",choices:["hurt","love","call","leave"]},
+  {no:10,pat:"060 It looks like…",blank:"It looks like we both had a rough ___.",ans:"night",choices:["night","day","fight","start"]},
+  {no:11,pat:"067 Why don't you…?",blank:"Why don't you let me ___ that myself?",ans:"decide",choices:["decide","do","say","think"]},
+  {no:12,pat:"079 What if…?",blank:"What if I ___ you?",ans:"love",choices:["love","hate","know","forget"]},
+  {no:13,pat:"089 How long does it take to…?",blank:"How long does it take to fall in ___?",ans:"love",choices:["love","sleep","trouble","hope"]},
+  {no:14,pat:"095 It must be…",blank:"It must be ___.",ans:"fate",choices:["fate","hard","sad","late"]},
+  {no:15,pat:"096 Can I…?",blank:"Can I hold your ___?",ans:"hand",choices:["hand","heart","phone","bag"]},
+  {no:16,pat:"099 How much is…?",blank:"How much is your ___ worth?",ans:"love",choices:["love","suit","time","pride"]},
+  {no:17,pat:"043 I think you should…",blank:"I think you should ___ more.",ans:"smile",choices:["smile","work","sleep","worry"]},
+  {no:18,pat:"058 You look…",blank:"You look ___. Did you sleep?",ans:"terrible",choices:["terrible","great","busy","bored"]},
+  {no:19,pat:"091 You have to…",blank:"You have to ___ me you'll be okay.",ans:"promise",choices:["promise","tell","show","call"]},
+  {no:20,pat:"100 Please…",blank:"Please stay by my side ___.",ans:"forever",choices:["forever","today","later","maybe"]},
+];
+
+/* ─────────── STATE ─────────── */
+let mode = 'learn';
+let doneSet = new Set(JSON.parse(localStorage.getItem('pm_done')||'[]'));
+let todaySet = new Set(JSON.parse(localStorage.getItem('pm_today')||'[]'));
+let curIdx = 0;
+let autoTimer = null;
+let isAuto = false;
+let hideEn = false;
+let hideKo = false;
+let blankMode = false;
+let speed = 1.0;
+let qIdx = 0;
+let qAnswered = false;
+let qScore = {ok:0,no:0};
+let shadowIdx = 0;
+let startTime = Date.now();
+let timerInterval = null;
+let synth = window.speechSynthesis;
+let currentUtterance = null;
+
+/* ─────────── FLAT list ─────────── */
+const ALL = CHUNKS.flatMap(s => s.items);
+
+/* ─────────── SAVE ─────────── */
+function save() {
+  localStorage.setItem('pm_done', JSON.stringify([...doneSet]));
+  localStorage.setItem('pm_today', JSON.stringify([...todaySet]));
+}
+
+/* ─────────── PROGRESS ─────────── */
+function updateProgress() {
+  const n = doneSet.size;
+  const pct = Math.round(n/100*100);
+  document.getElementById('pct').textContent = pct+'%';
+  document.getElementById('pcount').textContent = n+' / 100 완료';
+  document.getElementById('pbar').style.width = pct+'%';
+  document.getElementById('s-done').textContent = n;
+  document.getElementById('s-today').textContent = todaySet.size;
+}
+
+/* ─────────── TTS ─────────── */
+function speak(text, rate) {
+  if(!synth) return;
+  synth.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-US';
+  u.rate = rate || speed;
+  // prefer a natural English voice
+  const voices = synth.getVoices();
+  const pref = voices.find(v=>v.lang.startsWith('en')&&v.name.includes('Natural'))
+    || voices.find(v=>v.lang.startsWith('en')&&!v.name.includes('Google'))
+    || voices.find(v=>v.lang.startsWith('en'));
+  if(pref) u.voice = pref;
+  currentUtterance = u;
+  synth.speak(u);
+  return u;
+}
+
+/* ─────────── LEARN MODE ─────────── */
+function renderLearn() {
+  const c = document.getElementById('content');
+  let html = '';
+  CHUNKS.forEach(section => {
+    html += `<div class="unit-label">${section.unit}</div>`;
+    section.items.forEach(item => {
+      const done = doneSet.has(item.id);
+      const enDisplay = blankMode ? makeBlank(item.en, item.pat) : item.en.replace(/<hl>(.*?)<\/hl>/g,'<span class="hl">$1</span>');
+      html += `<div class="chunk${done?' done-chunk':''}" id="chunk-${item.id}" onclick="chunkClick(${item.id},event)">
+        <div class="chunk-head">
+          <span class="speaker-badge speaker-${item.sp}">${item.sp==='A'?'Alex':'Jamie'}</span>
+          <span class="pattern-badge">${item.pat}</span>
+          <span class="play-icon" title="발음 듣기">▶</span>
+        </div>
+        <div class="chunk-en">${enDisplay}</div>
+        <div class="chunk-ko">${item.ko}</div>
+        <div class="chunk-foot">
+          <button class="done-toggle${done?' done':''}" onclick="toggleDone(${item.id},event)">${done?'✓ 완료':'완료 체크'}</button>
+          <span class="chunk-num">#${item.id}</span>
+        </div>
+      </div>`;
+    });
+  });
+  c.className = 'content'+(hideEn?' hide-en':'')+(hideKo?' hide-ko':'');
+  c.innerHTML = html;
+  updateProgress();
+}
+
+function makeBlank(en, pat) {
+  const clean = en.replace(/<\/?hl>/g,'');
+  const words = clean.split(' ');
+  const blankIdx = Math.floor(words.length * 0.3);
+  return words.map((w,i)=>{
+    if(i===blankIdx||i===blankIdx+1) return `<span class="blank-word" onclick="revealBlank(this,event)">${w}</span>`;
+    return w;
+  }).join(' ').replace(/<hl>(.*?)<\/hl>/g,'<span class="hl">$1</span>');
+}
+
+function revealBlank(el, e) {
+  e.stopPropagation();
+  el.classList.add('revealed');
+}
+
+function chunkClick(id, e) {
+  if(e.target.classList.contains('done-toggle')||e.target.classList.contains('blank-word')) return;
+  const item = ALL.find(x=>x.id===id);
+  if(!item) return;
+  // highlight active
+  document.querySelectorAll('.chunk').forEach(el=>el.classList.remove('active-chunk','playing'));
+  const el = document.getElementById('chunk-'+id);
+  el.classList.add('playing');
+  curIdx = ALL.indexOf(item);
+  const u = speak(item.plain);
+  if(u) u.onend = ()=>el.classList.remove('playing');
+}
+
+function toggleDone(id, e) {
+  e.stopPropagation();
+  if(doneSet.has(id)) { doneSet.delete(id); } else {
+    doneSet.add(id);
+    todaySet.add(id);
+  }
+  save(); updateProgress();
+  const el = document.getElementById('chunk-'+id);
+  const btn = el.querySelector('.done-toggle');
+  el.classList.toggle('done-chunk', doneSet.has(id));
+  btn.classList.toggle('done', doneSet.has(id));
+  btn.textContent = doneSet.has(id)?'✓ 완료':'완료 체크';
+}
+
+/* ─────────── QUIZ MODE ─────────── */
+function renderQuiz() {
+  const c = document.getElementById('content');
+  const q = QUIZ[qIdx];
+  c.innerHTML = `<div class="quiz-panel">
+    <div class="quiz-score-bar">
+      <div class="qs-card"><div class="qs-num" style="color:var(--accent2)">${qScore.ok}</div><div class="qs-lbl">정답</div></div>
+      <div class="qs-card"><div class="qs-num" style="color:var(--red)">${qScore.no}</div><div class="qs-lbl">오답</div></div>
+      <div class="qs-card"><div class="qs-num">${qIdx+1}/${QUIZ.length}</div><div class="qs-lbl">진행</div></div>
+    </div>
+    <div class="quiz-card">
+      <div class="quiz-tag">패턴: ${q.pat}</div>
+      <div class="quiz-en">${q.blank.replace('___','<span class="quiz-blank-slot">___</span>')}</div>
+      <div class="quiz-ko">빈칸에 알맞은 단어를 고르세요</div>
+      <div class="choices">
+        ${q.choices.map(ch=>`<button class="choice" onclick="checkQ('${ch}','${q.ans}',this)">${ch}</button>`).join('')}
+      </div>
+      <div class="quiz-result" id="qres"></div>
+      <div class="quiz-nav">
+        <button class="qnav-btn" onclick="prevQ()" ${qIdx===0?'disabled':''}>← 이전</button>
+        <span class="q-of">${qIdx+1} / ${QUIZ.length}</span>
+        <button class="qnav-btn" onclick="nextQ()" ${qIdx===QUIZ.length-1?'disabled':''}>다음 →</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function checkQ(chosen, correct, btn) {
+  if(qAnswered) return;
+  qAnswered = true;
+  document.querySelectorAll('.choice').forEach(b=>{ if(b.textContent===correct) b.classList.add('correct'); });
+  const res = document.getElementById('qres');
+  if(chosen===correct) {
+    btn.classList.add('correct'); qScore.ok++;
+    res.textContent='정답이에요! 🎉'; res.className='quiz-result show ok';
+  } else {
+    btn.classList.add('wrong'); qScore.no++;
+    res.textContent=`오답! 정답은 "${correct}" 입니다.`; res.className='quiz-result show no';
+  }
+  // speak the full pattern sentence
+  const fullSentence = QUIZ[qIdx].blank.replace('___', correct);
+  speak(fullSentence);
+  renderQuiz();
+}
+
+function nextQ() { if(qIdx<QUIZ.length-1){ qIdx++; qAnswered=false; renderQuiz(); } }
+function prevQ() { if(qIdx>0){ qIdx--; qAnswered=false; renderQuiz(); } }
+
+/* ─────────── SHADOWING MODE ─────────── */
+function renderShadow() {
+  const item = ALL[shadowIdx];
+  const c = document.getElementById('content');
+  c.innerHTML = `<div class="shadow-panel">
+    <div class="shadow-counter"><span>${shadowIdx+1}</span> / ${ALL.length}</div>
+    <div class="shadow-big">${item.en.replace(/<\/?hl>/g,'').replace(/<hl>(.*?)<\/hl>/g,'$1')}</div>
+    <div class="shadow-ko">${item.ko}</div>
+    <div style="font-size:12px;color:var(--text3);margin-bottom:20px">${item.pat}</div>
+    <div class="shadow-btns">
+      <button class="shadow-btn primary" onclick="shadowPlay()">▶ 듣기</button>
+      <button class="shadow-btn" onclick="shadowPlay(0.7)">🐢 천천히</button>
+    </div>
+    <div class="shadow-nav">
+      <button class="shadow-btn" onclick="shadowPrev()">← 이전</button>
+      <button class="shadow-btn" onclick="shadowNext()">다음 →</button>
+    </div>
+  </div>`;
+}
+
+function shadowPlay(r) { speak(ALL[shadowIdx].plain, r||speed); }
+function shadowNext() { if(shadowIdx<ALL.length-1){ shadowIdx++; renderShadow(); } }
+function shadowPrev() { if(shadowIdx>0){ shadowIdx--; renderShadow(); } }
+
+/* ─────────── REF MODE ─────────── */
+function renderRef(filter) {
+  const c = document.getElementById('content');
+  const q = (filter||'').toLowerCase();
+  const items = ALL.filter(x=>!q||x.pat.toLowerCase().includes(q)||x.ko.includes(q)||x.en.toLowerCase().includes(q));
+  c.innerHTML = `<div class="ref-panel">
+    <input class="ref-search" placeholder="패턴 번호, 한국어, 영어 검색..." value="${filter||''}" oninput="renderRef(this.value)">
+    <div class="ref-grid">
+      ${items.map(item=>`<div class="ref-item" onclick="refClick(${item.id})">
+        <div class="ref-num">${item.pat.split(' ')[0]}</div>
+        <div class="ref-pat">${item.pat.split(' ').slice(1).join(' ')}</div>
+        <div class="ref-ko">${item.ko}</div>
+      </div>`).join('')}
+    </div>
+    ${items.length===0?`<div style="text-align:center;color:var(--text3);margin-top:40px">검색 결과가 없어요</div>`:''}
+  </div>`;
+}
+
+function refClick(id) {
+  const item = ALL.find(x=>x.id===id);
+  if(item) speak(item.plain);
+}
+
+/* ─────────── MODE SWITCH ─────────── */
+function switchMode(m) {
+  mode = m;
+  if(autoTimer) { clearInterval(autoTimer); autoTimer=null; isAuto=false; }
+  synth.cancel();
+  ['learn','quiz','shadow','ref'].forEach(x=>{
+    document.getElementById('nav-'+x)?.classList.toggle('active', x===m);
+    document.getElementById('tb-'+x)?.classList.toggle('active', x===m);
+  });
+  if(m==='learn') renderLearn();
+  else if(m==='quiz') renderQuiz();
+  else if(m==='shadow') renderShadow();
+  else if(m==='ref') renderRef();
+}
+
+/* ─────────── TOOLBAR TOGGLES ─────────── */
+function toggleHideEn() {
+  hideEn=!hideEn;
+  document.getElementById('btn-hide-en').classList.toggle('on', hideEn);
+  if(mode==='learn') renderLearn();
+}
+function toggleHideKo() {
+  hideKo=!hideKo;
+  document.getElementById('btn-hide-ko').classList.toggle('on', hideKo);
+  if(mode==='learn') renderLearn();
+}
+function toggleBlank() {
+  blankMode=!blankMode;
+  document.getElementById('btn-blank').classList.toggle('on', blankMode);
+  if(mode==='learn') renderLearn();
+}
+function toggleAuto() {
+  isAuto=!isAuto;
+  document.getElementById('btn-auto').classList.toggle('on', isAuto);
+  if(isAuto) {
+    playChunk(curIdx);
+    autoTimer = setInterval(()=>{
+      if(!synth.speaking) {
+        curIdx = (curIdx+1)%ALL.length;
+        playChunk(curIdx);
+      }
+    }, 2200);
+  } else {
+    clearInterval(autoTimer); autoTimer=null; synth.cancel();
+  }
+}
+function playChunk(idx) {
+  const item = ALL[idx];
+  if(!item) return;
+  document.querySelectorAll('.chunk').forEach(el=>el.classList.remove('playing'));
+  const el = document.getElementById('chunk-'+item.id);
+  if(el) { el.classList.add('playing'); el.scrollIntoView({behavior:'smooth',block:'center'}); }
+  speak(item.plain);
+}
+
+function setSpeed(s) {
+  speed = s;
+  document.querySelectorAll('.speed-btn').forEach((b,i)=>{
+    b.classList.toggle('active',[0.75,1.0,1.25][i]===s);
+  });
+  document.getElementById('speed-lbl').textContent = s+'×';
+}
+
+/* ─────────── RESET ─────────── */
+function confirmReset() {
+  if(confirm('모든 진도를 리셋할까요?')) {
+    doneSet.clear(); todaySet.clear(); save(); updateProgress();
+    showToast('진도가 리셋됐어요');
+    if(mode==='learn') renderLearn();
+  }
+}
+
+/* ─────────── TOAST ─────────── */
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2000);
+}
+
+/* ─────────── KBD SHORTCUTS ─────────── */
+function showKbd() { document.getElementById('kbd-panel').classList.add('show'); }
+function hideKbd() { document.getElementById('kbd-panel').classList.remove('show'); }
+
+document.addEventListener('keydown', e => {
+  const tag = document.activeElement.tagName;
+  if(tag==='INPUT') return;
+  if(e.key==='Escape') { hideKbd(); synth.cancel(); if(autoTimer){clearInterval(autoTimer);autoTimer=null;isAuto=false;document.getElementById('btn-auto').classList.remove('on');} return; }
+  if(e.key===' ') { e.preventDefault(); playChunk(curIdx); return; }
+  if(e.key==='ArrowRight') { e.preventDefault(); curIdx=Math.min(ALL.length-1,curIdx+1); if(mode==='learn') scrollToChunk(curIdx); else if(mode==='shadow'){shadowIdx=curIdx;renderShadow();} return; }
+  if(e.key==='ArrowLeft') { e.preventDefault(); curIdx=Math.max(0,curIdx-1); if(mode==='learn') scrollToChunk(curIdx); else if(mode==='shadow'){shadowIdx=curIdx;renderShadow();} return; }
+  if(e.key==='a'||e.key==='A') { toggleAuto(); return; }
+  if(e.key==='q'||e.key==='Q') { switchMode('quiz'); return; }
+  if(e.key==='s'||e.key==='S') { switchMode('shadow'); return; }
+  if(e.key==='l'||e.key==='L') { switchMode('learn'); return; }
+  if(e.key==='r'||e.key==='R') { switchMode('ref'); return; }
+  if(e.key==='e'||e.key==='E') { toggleHideEn(); return; }
+  if(e.key==='k'||e.key==='K') { toggleHideKo(); return; }
+  if(e.key==='f'||e.key==='F') { toggleBlank(); return; }
+  if(e.key==='c'||e.key==='C') {
+    const item = ALL[curIdx];
+    if(item) toggleDoneByItem(item.id);
+    return;
+  }
+});
+
+function toggleDoneByItem(id) {
+  if(doneSet.has(id)){doneSet.delete(id);}else{doneSet.add(id);todaySet.add(id);}
+  save(); updateProgress();
+  const el = document.getElementById('chunk-'+id);
+  if(el) {
+    const btn = el.querySelector('.done-toggle');
+    el.classList.toggle('done-chunk', doneSet.has(id));
+    btn.classList.toggle('done', doneSet.has(id));
+    btn.textContent = doneSet.has(id)?'✓ 완료':'완료 체크';
+  }
+  showToast(doneSet.has(id)?'완료 체크!':'완료 해제');
+}
+
+function scrollToChunk(idx) {
+  const item = ALL[idx];
+  if(!item) return;
+  const el = document.getElementById('chunk-'+item.id);
+  if(el) { el.scrollIntoView({behavior:'smooth',block:'center'}); el.classList.add('active-chunk'); }
+  document.querySelectorAll('.chunk').forEach(e=>{ if(e!==el) e.classList.remove('active-chunk'); });
+}
+
+/* ─────────── TIMER ─────────── */
+timerInterval = setInterval(()=>{
+  const sec = Math.floor((Date.now()-startTime)/1000);
+  const m = String(Math.floor(sec/60)).padStart(2,'0');
+  const s = String(sec%60).padStart(2,'0');
+  document.getElementById('timer').textContent = m+':'+s;
+}, 1000);
+
+/* ─────────── INIT ─────────── */
+// Wait for voices
+if(synth.onvoiceschanged!==undefined) { synth.onvoiceschanged = ()=>{}; }
+renderLearn();
+updateProgress();
+</script>
+</body>
+</html>
